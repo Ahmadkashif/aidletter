@@ -1,0 +1,1308 @@
+[
+ {
+  "letter": "letter-11.pdf",
+  "lines": [
+   {
+    "words": "Tuition & mandatory fees¹",
+    "kind": "tuition",
+    "loan": null,
+    "year": 31840,
+    "sure": true,
+    "amounts": [
+     31840
+    ]
+   },
+   {
+    "words": "Living expenses (housing and food)²",
+    "kind": "housing",
+    "loan": null,
+    "year": 12960,
+    "sure": true,
+    "amounts": [
+     12960
+    ]
+   },
+   {
+    "words": "Books and course materials",
+    "kind": "books",
+    "loan": null,
+    "year": 1050,
+    "sure": true,
+    "amounts": [
+     1050
+    ]
+   },
+   {
+    "words": "Transportation",
+    "kind": "travel",
+    "loan": null,
+    "year": 1150,
+    "sure": true,
+    "amounts": [
+     1150
+    ]
+   },
+   {
+    "words": "Personal",
+    "kind": "personal",
+    "loan": null,
+    "year": 1900,
+    "sure": true,
+    "amounts": [
+     1900
+    ]
+   },
+   {
+    "words": "Ellery Merit Award³",
+    "kind": "ask",
+    "loan": null,
+    "year": 13500,
+    "sure": false,
+    "amounts": [
+     13500
+    ]
+   },
+   {
+    "words": "Ellery Need Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 6200,
+    "sure": true,
+    "amounts": [
+     6200
+    ]
+   },
+   {
+    "words": "Federal Pell Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 4310,
+    "sure": true,
+    "amounts": [
+     4310
+    ]
+   },
+   {
+    "words": "Federal Direct Subsidized Loan",
+    "kind": "loan",
+    "loan": "sub",
+    "year": 3500,
+    "sure": true,
+    "amounts": [
+     3500
+    ]
+   },
+   {
+    "words": "Federal Direct Unsubsidized Loan",
+    "kind": "loan",
+    "loan": "unsub",
+    "year": 2000,
+    "sure": true,
+    "amounts": [
+     2000
+    ]
+   },
+   {
+    "words": "Extra credits are $1,020 each. 2 A triple room costs",
+    "kind": "housing",
+    "loan": null,
+    "year": 1020,
+    "sure": false,
+    "amounts": [
+     1020
+    ]
+   },
+   {
+    "words": "each. 2 A triple room costs",
+    "kind": "housing",
+    "loan": null,
+    "year": 650,
+    "sure": false,
+    "amounts": [
+     650
+    ]
+   }
+  ],
+  "cost": 50570,
+  "free": 10510,
+  "loans": 5500,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [
+   "Ellery Merit Award³"
+  ],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": "ask first",
+  "unplaced": [
+   {
+    "words": "Estimated cost $48,900",
+    "amount": 48900
+   }
+  ],
+  "missing": [],
+  "notes": [
+   {
+    "is": "unclear",
+    "names": [
+     "Ellery Merit Award³"
+    ]
+   },
+   {
+    "is": "loose",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "letter": "letter-12.pdf",
+  "lines": [
+   {
+    "words": "Tuition",
+    "kind": "tuition",
+    "loan": null,
+    "year": 10980,
+    "sure": true,
+    "amounts": [
+     10980
+    ]
+   },
+   {
+    "words": "Fees",
+    "kind": "tuition",
+    "loan": null,
+    "year": 1620,
+    "sure": true,
+    "amounts": [
+     1620
+    ]
+   },
+   {
+    "words": "Room and board",
+    "kind": "housing",
+    "loan": null,
+    "year": 12750,
+    "sure": true,
+    "amounts": [
+     12750
+    ]
+   },
+   {
+    "words": "Books",
+    "kind": "books",
+    "loan": null,
+    "year": 1000,
+    "sure": true,
+    "amounts": [
+     1000
+    ]
+   },
+   {
+    "words": "Pell Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 5895,
+    "sure": true,
+    "amounts": [
+     5895
+    ]
+   },
+   {
+    "words": "State Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 3000,
+    "sure": true,
+    "amounts": [
+     3000
+    ]
+   },
+   {
+    "words": "Subsidized Loan",
+    "kind": "loan",
+    "loan": "sub",
+    "year": 3500,
+    "sure": true,
+    "amounts": [
+     3500
+    ]
+   },
+   {
+    "words": "Work-study",
+    "kind": "work",
+    "loan": null,
+    "year": 2500,
+    "sure": true,
+    "amounts": [
+     2500
+    ]
+   }
+  ],
+  "cost": 26350,
+  "free": 8895,
+  "loans": 3500,
+  "parentLoans": 0,
+  "work": 2500,
+  "ask": [],
+  "price": 17455,
+  "priceIfUnplacedAmountsDontCount": 17455,
+  "unplaced": [],
+  "missing": [
+   "travel",
+   "personal"
+  ],
+  "notes": [
+   {
+    "is": "missing",
+    "costs": [
+     "travel",
+     "personal"
+    ]
+   }
+  ]
+ },
+ {
+  "letter": "letter-13.pdf",
+  "lines": [
+   {
+    "words": "Tuition and fees",
+    "kind": "tuition",
+    "loan": null,
+    "year": 24600,
+    "sure": false,
+    "amounts": [
+     24600,
+     24600
+    ]
+   },
+   {
+    "words": "Housing and food",
+    "kind": "housing",
+    "loan": null,
+    "year": 19000,
+    "sure": false,
+    "amounts": [
+     13800,
+     5200
+    ]
+   },
+   {
+    "words": "Books",
+    "kind": "books",
+    "loan": null,
+    "year": 900,
+    "sure": false,
+    "amounts": [
+     900,
+     900
+    ]
+   },
+   {
+    "words": "Transportation",
+    "kind": "travel",
+    "loan": null,
+    "year": 2600,
+    "sure": false,
+    "amounts": [
+     700,
+     1900
+    ]
+   },
+   {
+    "words": "Personal",
+    "kind": "personal",
+    "loan": null,
+    "year": 1500,
+    "sure": false,
+    "amounts": [
+     1500,
+     1500
+    ]
+   },
+   {
+    "words": "Total",
+    "kind": "total",
+    "loan": null,
+    "year": 75600,
+    "sure": false,
+    "amounts": [
+     41500,
+     34100
+    ]
+   },
+   {
+    "words": "Corvane Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 11400,
+    "sure": true,
+    "amounts": [
+     11400
+    ]
+   },
+   {
+    "words": "State Aid Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 2600,
+    "sure": true,
+    "amounts": [
+     2600
+    ]
+   },
+   {
+    "words": "Direct Unsubsidized Loan",
+    "kind": "loan",
+    "loan": "unsub",
+    "year": 5500,
+    "sure": true,
+    "amounts": [
+     5500
+    ]
+   }
+  ],
+  "cost": 48600,
+  "free": 14000,
+  "loans": 5500,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [],
+  "price": 34600,
+  "priceIfUnplacedAmountsDontCount": 34600,
+  "unplaced": [],
+  "missing": [],
+  "notes": [
+   {
+    "is": "lumped",
+    "name": "Total",
+    "total": 75600,
+    "repay": 5500,
+    "work": 0
+   }
+  ]
+ },
+ {
+  "letter": "letter-14.pdf",
+  "lines": [
+   {
+    "words": "Tuition",
+    "kind": "tuition",
+    "loan": null,
+    "year": 38200,
+    "sure": true,
+    "amounts": [
+     38200
+    ]
+   },
+   {
+    "words": "Student services fee",
+    "kind": "tuition",
+    "loan": null,
+    "year": 1300,
+    "sure": true,
+    "amounts": [
+     1300
+    ]
+   },
+   {
+    "words": "Housing",
+    "kind": "housing",
+    "loan": null,
+    "year": 8800,
+    "sure": true,
+    "amounts": [
+     8800
+    ]
+   },
+   {
+    "words": "Dining",
+    "kind": "food",
+    "loan": null,
+    "year": 6100,
+    "sure": true,
+    "amounts": [
+     6100
+    ]
+   },
+   {
+    "words": "Provost Scholarship",
+    "kind": "grant",
+    "loan": null,
+    "year": 21000,
+    "sure": true,
+    "amounts": [
+     21000
+    ]
+   },
+   {
+    "words": "Federal SEOG Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 1000,
+    "sure": true,
+    "amounts": [
+     1000
+    ]
+   },
+   {
+    "words": "Federal Direct Sub Loan",
+    "kind": "loan",
+    "loan": "sub",
+    "year": 3500,
+    "sure": true,
+    "amounts": [
+     3500
+    ]
+   },
+   {
+    "words": "Federal Direct Unsub Loan",
+    "kind": "loan",
+    "loan": "unsub",
+    "year": 2000,
+    "sure": true,
+    "amounts": [
+     2000
+    ]
+   },
+   {
+    "words": "ESTIMATED AMOUNT DUE",
+    "kind": "total",
+    "loan": null,
+    "year": 26900,
+    "sure": true,
+    "amounts": [
+     26900
+    ]
+   }
+  ],
+  "cost": 54400,
+  "free": 22000,
+  "loans": 5500,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [],
+  "price": 32400,
+  "priceIfUnplacedAmountsDontCount": 32400,
+  "unplaced": [],
+  "missing": [
+   "books",
+   "travel",
+   "personal"
+  ],
+  "notes": [
+   {
+    "is": "missing",
+    "costs": [
+     "books",
+     "travel",
+     "personal"
+    ]
+   },
+   {
+    "is": "lumped",
+    "name": "ESTIMATED AMOUNT DUE",
+    "total": 26900,
+    "repay": 4900,
+    "work": 0
+   }
+  ]
+ },
+ {
+  "letter": "letter-15.pdf",
+  "lines": [],
+  "cost": 0,
+  "free": 0,
+  "loans": 0,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": "ask first",
+  "unplaced": [
+   {
+    "words": "Tuition 8460",
+    "amount": 8460
+   },
+   {
+    "words": "Fees 760",
+    "amount": 760
+   },
+   {
+    "words": "Books 1200",
+    "amount": 1200
+   },
+   {
+    "words": "Transportation 1500",
+    "amount": 1500
+   },
+   {
+    "words": "4410 Pell Grant 7395",
+    "amount": 4410
+   },
+   {
+    "words": "4410 Pell Grant 7395",
+    "amount": 7395
+   },
+   {
+    "words": "4425 Second Chance Grant 900",
+    "amount": 4425
+   },
+   {
+    "words": "4425 Second Chance Grant 900",
+    "amount": 900
+   },
+   {
+    "words": "4460 Direct Loan Unsub 2000",
+    "amount": 4460
+   }
+  ],
+  "missing": [
+   "tuition",
+   "housing",
+   "food",
+   "books",
+   "travel",
+   "personal"
+  ],
+  "notes": [
+   {
+    "is": "loose",
+    "count": 9
+   },
+   {
+    "is": "no-cost"
+   }
+  ]
+ },
+ {
+  "letter": "letter-16.pdf",
+  "lines": [
+   {
+    "words": "Tuition",
+    "kind": "tuition",
+    "loan": null,
+    "year": 44100,
+    "sure": true,
+    "amounts": [
+     44100
+    ]
+   },
+   {
+    "words": "Fees",
+    "kind": "tuition",
+    "loan": null,
+    "year": 2300,
+    "sure": true,
+    "amounts": [
+     2300
+    ]
+   },
+   {
+    "words": "Housing",
+    "kind": "housing",
+    "loan": null,
+    "year": 9600,
+    "sure": true,
+    "amounts": [
+     9600
+    ]
+   },
+   {
+    "words": "Food",
+    "kind": "food",
+    "loan": null,
+    "year": 6900,
+    "sure": true,
+    "amounts": [
+     6900
+    ]
+   },
+   {
+    "words": "Books & supplies",
+    "kind": "books",
+    "loan": null,
+    "year": 1000,
+    "sure": true,
+    "amounts": [
+     1000
+    ]
+   },
+   {
+    "words": "Travel",
+    "kind": "travel",
+    "loan": null,
+    "year": 1100,
+    "sure": true,
+    "amounts": [
+     1100
+    ]
+   },
+   {
+    "words": "Personal",
+    "kind": "personal",
+    "loan": null,
+    "year": 1600,
+    "sure": true,
+    "amounts": [
+     1600
+    ]
+   },
+   {
+    "words": "Total",
+    "kind": "total",
+    "loan": null,
+    "year": 66600,
+    "sure": true,
+    "amounts": [
+     66600
+    ]
+   },
+   {
+    "words": "Vantry Scholarship",
+    "kind": "grant",
+    "loan": null,
+    "year": 22000,
+    "sure": true,
+    "amounts": [
+     22000
+    ]
+   },
+   {
+    "words": "Vantry Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 8800,
+    "sure": true,
+    "amounts": [
+     8800
+    ]
+   },
+   {
+    "words": "Pell Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 2700,
+    "sure": true,
+    "amounts": [
+     2700
+    ]
+   },
+   {
+    "words": "Gift aid subtotal",
+    "kind": "total",
+    "loan": null,
+    "year": 33500,
+    "sure": true,
+    "amounts": [
+     33500
+    ]
+   },
+   {
+    "words": "Student loan",
+    "kind": "loan",
+    "loan": "other",
+    "year": 3500,
+    "sure": false,
+    "amounts": [
+     3500
+    ]
+   },
+   {
+    "words": "Self-help subtotal",
+    "kind": "total",
+    "loan": null,
+    "year": 6100,
+    "sure": true,
+    "amounts": [
+     6100
+    ]
+   },
+   {
+    "words": "Family share",
+    "kind": "family",
+    "loan": null,
+    "year": 27000,
+    "sure": true,
+    "amounts": [
+     27000
+    ]
+   }
+  ],
+  "cost": 66600,
+  "free": 33500,
+  "loans": 3500,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": 33100,
+  "unplaced": [
+   {
+    "words": "Campus work $2,600",
+    "amount": 2600
+   }
+  ],
+  "missing": [],
+  "notes": [
+   {
+    "is": "loose",
+    "count": 1
+   },
+   {
+    "is": "lumped",
+    "name": "Total",
+    "total": 66600,
+    "repay": 3500,
+    "work": 0
+   },
+   {
+    "is": "other-loan",
+    "name": "Student loan"
+   }
+  ]
+ },
+ {
+  "letter": "letter-17.pdf",
+  "lines": [
+   {
+    "words": "Tuition",
+    "kind": "tuition",
+    "loan": null,
+    "year": 29700,
+    "sure": true,
+    "amounts": [
+     29700
+    ]
+   },
+   {
+    "words": "Room",
+    "kind": "housing",
+    "loan": null,
+    "year": 6400,
+    "sure": true,
+    "amounts": [
+     6400
+    ]
+   },
+   {
+    "words": "Meals",
+    "kind": "food",
+    "loan": null,
+    "year": 5000,
+    "sure": true,
+    "amounts": [
+     5000
+    ]
+   },
+   {
+    "words": "Fees",
+    "kind": "tuition",
+    "loan": null,
+    "year": 1500,
+    "sure": true,
+    "amounts": [
+     1500
+    ]
+   },
+   {
+    "words": "Total charges",
+    "kind": "total",
+    "loan": null,
+    "year": 42600,
+    "sure": true,
+    "amounts": [
+     42600
+    ]
+   },
+   {
+    "words": "Dear Casey, you have been chosen for a Chancellor's Scholarship worth",
+    "kind": "grant",
+    "loan": null,
+    "year": 40000,
+    "sure": false,
+    "amounts": [
+     40000
+    ]
+   },
+   {
+    "words": "You will also receive $4,000 a year from the Kesterby Opportunity Fund.",
+    "kind": "ask",
+    "loan": null,
+    "year": 4000,
+    "sure": false,
+    "amounts": [
+     4000
+    ]
+   }
+  ],
+  "cost": 42600,
+  "free": 40000,
+  "loans": 0,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [
+   "You will also receive $4,000 a year from the Kesterby Opportunity Fund."
+  ],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": "ask first",
+  "unplaced": [
+   {
+    "words": "Dear Casey, you have been chosen for a Chancellor's Scholarship worth $40,000 over four years ($10,000 each year).",
+    "amount": 10000
+   }
+  ],
+  "missing": [
+   "books",
+   "travel",
+   "personal"
+  ],
+  "notes": [
+   {
+    "is": "unclear",
+    "names": [
+     "You will also receive $4,000 a year from the Kesterby Opportunity Fund."
+    ]
+   },
+   {
+    "is": "loose",
+    "count": 1
+   },
+   {
+    "is": "missing",
+    "costs": [
+     "books",
+     "travel",
+     "personal"
+    ]
+   }
+  ]
+ },
+ {
+  "letter": "letter-18.pdf",
+  "lines": [
+   {
+    "words": "Fall 2027 Lanrick Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 3800,
+    "sure": false,
+    "amounts": [
+     3800
+    ]
+   },
+   {
+    "words": "Fall 2027 Federal Pell Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 3100,
+    "sure": false,
+    "amounts": [
+     3100
+    ]
+   },
+   {
+    "words": "Fall 2027 Direct Subsidized Loan",
+    "kind": "loan",
+    "loan": "sub",
+    "year": 1750,
+    "sure": false,
+    "amounts": [
+     1750
+    ]
+   },
+   {
+    "words": "Fall 2027 Parent PLUS Loan",
+    "kind": "parent",
+    "loan": "plus",
+    "year": 4000,
+    "sure": false,
+    "amounts": [
+     4000
+    ]
+   },
+   {
+    "words": "Spring 2028 Lanrick Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 3800,
+    "sure": false,
+    "amounts": [
+     3800
+    ]
+   },
+   {
+    "words": "Spring 2028 Federal Pell Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 3100,
+    "sure": false,
+    "amounts": [
+     3100
+    ]
+   },
+   {
+    "words": "Spring 2028 Direct Subsidized Loan",
+    "kind": "loan",
+    "loan": "sub",
+    "year": 1750,
+    "sure": false,
+    "amounts": [
+     1750
+    ]
+   },
+   {
+    "words": "Spring 2028 Parent PLUS Loan",
+    "kind": "parent",
+    "loan": "plus",
+    "year": 4000,
+    "sure": false,
+    "amounts": [
+     4000
+    ]
+   },
+   {
+    "words": "transportation",
+    "kind": "travel",
+    "loan": null,
+    "year": 1200,
+    "sure": false,
+    "amounts": [
+     1200
+    ]
+   },
+   {
+    "words": "personal",
+    "kind": "personal",
+    "loan": null,
+    "year": 1900,
+    "sure": false,
+    "amounts": [
+     1900
+    ]
+   }
+  ],
+  "cost": 3100,
+  "free": 13800,
+  "loans": 3500,
+  "parentLoans": 8000,
+  "work": 0,
+  "ask": [],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": "ask first",
+  "unplaced": [
+   {
+    "words": "Cost of attendance for the year: $35,000. This is tuition and fees $18,900, housing and food $11,700, books and supplies",
+    "amount": 35000
+   },
+   {
+    "words": "Cost of attendance for the year: $35,000. This is tuition and fees $18,900, housing and food $11,700, books and supplies",
+    "amount": 18900
+   },
+   {
+    "words": "Cost of attendance for the year: $35,000. This is tuition and fees $18,900, housing and food $11,700, books and supplies",
+    "amount": 11700
+   },
+   {
+    "words": "$1,300,",
+    "amount": 1300
+   }
+  ],
+  "missing": [
+   "tuition",
+   "housing",
+   "food",
+   "books"
+  ],
+  "notes": [
+   {
+    "is": "loose",
+    "count": 4
+   },
+   {
+    "is": "missing",
+    "costs": [
+     "tuition",
+     "housing",
+     "food",
+     "books"
+    ]
+   }
+  ]
+ },
+ {
+  "letter": "letter-19.pdf",
+  "lines": [
+   {
+    "words": "Tuition",
+    "kind": "tuition",
+    "loan": null,
+    "year": 26400,
+    "sure": true,
+    "amounts": [
+     26400
+    ]
+   },
+   {
+    "words": "Fees",
+    "kind": "tuition",
+    "loan": null,
+    "year": 1800,
+    "sure": true,
+    "amounts": [
+     1800
+    ]
+   },
+   {
+    "words": "Housing",
+    "kind": "housing",
+    "loan": null,
+    "year": 7200,
+    "sure": true,
+    "amounts": [
+     7200
+    ]
+   },
+   {
+    "words": "Food",
+    "kind": "food",
+    "loan": null,
+    "year": 5400,
+    "sure": true,
+    "amounts": [
+     5400
+    ]
+   },
+   {
+    "words": "Merit Scholarship",
+    "kind": "grant",
+    "loan": null,
+    "year": 9000,
+    "sure": true,
+    "amounts": [
+     9000
+    ]
+   },
+   {
+    "words": "Institutional Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 5400,
+    "sure": true,
+    "amounts": [
+     5400
+    ]
+   },
+   {
+    "words": "Direct Sub Loan",
+    "kind": "loan",
+    "loan": "sub",
+    "year": 3500,
+    "sure": true,
+    "amounts": [
+     3500
+    ]
+   },
+   {
+    "words": "Direct Unsub Loan",
+    "kind": "loan",
+    "loan": "unsub",
+    "year": 2000,
+    "sure": true,
+    "amounts": [
+     2000
+    ]
+   },
+   {
+    "words": "Balance $20,900.",
+    "kind": "total",
+    "loan": null,
+    "year": 20900,
+    "sure": false,
+    "amounts": [
+     20900
+    ]
+   },
+   {
+    "words": "Pay it in 10 payments of $2,090, plus a",
+    "kind": "ask",
+    "loan": null,
+    "year": 2090,
+    "sure": false,
+    "amounts": [
+     2090
+    ]
+   },
+   {
+    "words": "plus a",
+    "kind": "ask",
+    "loan": null,
+    "year": 50,
+    "sure": false,
+    "amounts": [
+     50
+    ]
+   }
+  ],
+  "cost": 40800,
+  "free": 14400,
+  "loans": 5500,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [
+   "Pay it in 10 payments of $2,090, plus a",
+   "plus a"
+  ],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": "ask first",
+  "unplaced": [],
+  "missing": [
+   "books",
+   "travel",
+   "personal"
+  ],
+  "notes": [
+   {
+    "is": "unclear",
+    "names": [
+     "Pay it in 10 payments of $2,090, plus a",
+     "plus a"
+    ]
+   },
+   {
+    "is": "missing",
+    "costs": [
+     "books",
+     "travel",
+     "personal"
+    ]
+   }
+  ]
+ },
+ {
+  "letter": "letter-20.pdf",
+  "lines": [
+   {
+    "words": "Tuition",
+    "kind": "tuition",
+    "loan": null,
+    "year": 33000,
+    "sure": true,
+    "amounts": [
+     33000
+    ]
+   },
+   {
+    "words": "Fees",
+    "kind": "tuition",
+    "loan": null,
+    "year": 1700,
+    "sure": true,
+    "amounts": [
+     1700
+    ]
+   },
+   {
+    "words": "Housing & food",
+    "kind": "housing",
+    "loan": null,
+    "year": 14300,
+    "sure": true,
+    "amounts": [
+     14300
+    ]
+   },
+   {
+    "words": "Books",
+    "kind": "books",
+    "loan": null,
+    "year": 1000,
+    "sure": true,
+    "amounts": [
+     1000
+    ]
+   },
+   {
+    "words": "Transportation",
+    "kind": "travel",
+    "loan": null,
+    "year": 1000,
+    "sure": true,
+    "amounts": [
+     1000
+    ]
+   },
+   {
+    "words": "Personal",
+    "kind": "personal",
+    "loan": null,
+    "year": 2000,
+    "sure": true,
+    "amounts": [
+     2000
+    ]
+   },
+   {
+    "words": "Alumni Award",
+    "kind": "ask",
+    "loan": null,
+    "year": 2500,
+    "sure": false,
+    "amounts": [
+     2500
+    ]
+   },
+   {
+    "words": "Wrenfield Grant",
+    "kind": "grant",
+    "loan": null,
+    "year": 15500,
+    "sure": true,
+    "amounts": [
+     15500
+    ]
+   },
+   {
+    "words": "State Scholarship",
+    "kind": "grant",
+    "loan": null,
+    "year": 3500,
+    "sure": true,
+    "amounts": [
+     3500
+    ]
+   }
+  ],
+  "cost": 53000,
+  "free": 19000,
+  "loans": 0,
+  "parentLoans": 0,
+  "work": 0,
+  "ask": [
+   "Alumni Award"
+  ],
+  "price": "ask first",
+  "priceIfUnplacedAmountsDontCount": "ask first",
+  "unplaced": [
+   {
+    "words": "$6,000 $4,000",
+    "amount": 6000
+   },
+   {
+    "words": "$6,000 $4,000",
+    "amount": 4000
+   }
+  ],
+  "missing": [],
+  "notes": [
+   {
+    "is": "unclear",
+    "names": [
+     "Alumni Award"
+    ]
+   },
+   {
+    "is": "loose",
+    "count": 2
+   }
+  ]
+ }
+]

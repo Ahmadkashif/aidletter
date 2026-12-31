@@ -1,0 +1,917 @@
+[
+ {
+  "id": "01-terms",
+  "rows": [
+   [
+    "Tuition and fees",
+    "tuition",
+    33000
+   ],
+   [
+    "Housing",
+    "housing",
+    7400
+   ],
+   [
+    "Food",
+    "food",
+    5600
+   ],
+   [
+    "Books and supplies",
+    "books",
+    1100
+   ],
+   [
+    "Transportation",
+    "travel",
+    900
+   ],
+   [
+    "Personal",
+    "personal",
+    1800
+   ],
+   [
+    "Total cost of attendance",
+    "coa",
+    49800
+   ],
+   [
+    "Ostrander Scholarship",
+    "grant",
+    16000
+   ],
+   [
+    "Federal Pell Grant",
+    "grant",
+    7395
+   ],
+   [
+    "Federal Direct Subsidized Loan",
+    "loan",
+    3500
+   ],
+   [
+    "Federal Direct Unsubsidized Loan",
+    "loan",
+    2000
+   ],
+   [
+    "Total awards",
+    "total",
+    28895
+   ]
+  ],
+  "answer": {
+   "cost": 49800,
+   "free": 23395,
+   "price": 26405,
+   "missing": []
+  }
+ },
+ {
+  "id": "02-side-by-side",
+  "rows": [
+   [
+    "Tuition",
+    "tuition",
+    12800
+   ],
+   [
+    "Fees",
+    "tuition",
+    2150
+   ],
+   [
+    "Room and board",
+    "housing",
+    13900
+   ],
+   [
+    "Books",
+    "books",
+    950
+   ],
+   [
+    "Travel",
+    "travel",
+    1200
+   ],
+   [
+    "Miscellaneous",
+    "personal",
+    2100
+   ],
+   [
+    "Quillan Promise Grant",
+    "grant",
+    6500
+   ],
+   [
+    "State Tuition Grant",
+    "grant",
+    3100
+   ],
+   [
+    "Direct Subsidized",
+    "loan",
+    3500
+   ],
+   [
+    "Parent PLUS",
+    "parent",
+    9000
+   ],
+   [
+    "Federal Work-Study",
+    "work",
+    2500
+   ]
+  ],
+  "answer": {
+   "cost": 33100,
+   "free": 9600,
+   "price": 23500,
+   "missing": []
+  }
+ },
+ {
+  "id": "03-year-first",
+  "rows": [
+   [
+    "Founders Scholarship",
+    "grant",
+    18500
+   ],
+   [
+    "Direct Unsubsidized Loan",
+    "loan",
+    5500
+   ],
+   [
+    "Institute Housing Grant",
+    "grant",
+    2400
+   ],
+   [
+    "Total",
+    "total",
+    26400
+   ]
+  ],
+  "answer": {
+   "cost": 0,
+   "free": 20900,
+   "price": "ask",
+   "missing": [
+    "tuition",
+    "housing",
+    "food",
+    "books",
+    "travel",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "04-dots",
+  "rows": [
+   [
+    "Cost of attendance",
+    "coa",
+    38250
+   ],
+   [
+    "Pell Grant",
+    "grant",
+    4310
+   ],
+   [
+    "Selwick Honors Award",
+    "ask",
+    8000
+   ],
+   [
+    "Student loan",
+    "loan",
+    5500
+   ],
+   [
+    "Net cost",
+    "total",
+    20440
+   ]
+  ],
+  "answer": {
+   "cost": 38250,
+   "free": 4310,
+   "price": "ask",
+   "missing": []
+  }
+ },
+ {
+  "id": "05-plain-numbers",
+  "rows": [
+   [
+    "Tuition",
+    "tuition",
+    9840
+   ],
+   [
+    "Mandatory fees",
+    "tuition",
+    860
+   ],
+   [
+    "Housing",
+    "housing",
+    7200
+   ],
+   [
+    "Meals",
+    "food",
+    4950
+   ],
+   [
+    "Books",
+    "books",
+    800
+   ],
+   [
+    "Transportation",
+    "travel",
+    1400
+   ],
+   [
+    "Personal expenses",
+    "personal",
+    1950
+   ],
+   [
+    "Federal Pell Grant",
+    "grant",
+    7395
+   ],
+   [
+    "SEOG",
+    "grant",
+    600
+   ],
+   [
+    "State Grant",
+    "grant",
+    2250
+   ]
+  ],
+  "answer": {
+   "cost": 27000,
+   "free": 10245,
+   "price": 16755,
+   "missing": []
+  }
+ },
+ {
+  "id": "06-quarters",
+  "rows": [
+   [
+    "Valley Grant",
+    "grant",
+    9000
+   ],
+   [
+    "Direct Subsidized Loan",
+    "loan",
+    3500
+   ],
+   [
+    "Work-Study",
+    "work",
+    2100
+   ],
+   [
+    "Cost of attendance for the year",
+    "coa",
+    41700
+   ]
+  ],
+  "answer": {
+   "cost": 41700,
+   "free": 9000,
+   "price": 32700,
+   "missing": []
+  }
+ },
+ {
+  "id": "07-sentences",
+  "rows": [
+   [
+    "Thornbury Scholarship",
+    "grant",
+    12000
+   ],
+   [
+    "Unsubsidized Loan",
+    "loan",
+    5500
+   ],
+   [
+    "Tuition and fees",
+    "tuition",
+    28400
+   ]
+  ],
+  "answer": {
+   "cost": 28400,
+   "free": 12000,
+   "price": "ask",
+   "missing": [
+    "housing",
+    "food",
+    "books",
+    "travel",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "08-wrapped",
+  "rows": [
+   [
+    "Scholarship",
+    "grant",
+    11000
+   ],
+   [
+    "PLUS",
+    "parent",
+    24000
+   ],
+   [
+    "Tuition, fees, housing",
+    "tuition",
+    47300
+   ],
+   [
+    "Books, travel and personal",
+    "books",
+    3600
+   ]
+  ],
+  "answer": {
+   "cost": 50900,
+   "free": 11000,
+   "price": 39900,
+   "missing": []
+  }
+ },
+ {
+  "id": "09-columns-status",
+  "rows": [
+   [
+    "Marchmont Merit Scholarship",
+    "grant",
+    9500
+   ],
+   [
+    "Direct Subsidized Loan",
+    "loan",
+    0
+   ],
+   [
+    "Federal Work-Study",
+    "work",
+    0
+   ],
+   [
+    "Estimated cost of attendance",
+    "coa",
+    35900
+   ]
+  ],
+  "answer": {
+   "cost": 35900,
+   "free": 9500,
+   "price": 26400,
+   "missing": []
+  }
+ },
+ {
+  "id": "10-minus",
+  "rows": [
+   [
+    "Tuition & fees",
+    "tuition",
+    24600
+   ],
+   [
+    "Housing & food",
+    "housing",
+    12100
+   ],
+   [
+    "Books, travel, personal",
+    "books",
+    3900
+   ],
+   [
+    "Penhallow Grant",
+    "grant",
+    13250
+   ],
+   [
+    "Outside scholarship",
+    "grant",
+    1000
+   ],
+   [
+    "You pay",
+    "total",
+    26350
+   ],
+   [
+    "Direct Unsubsidized Loan",
+    "loan",
+    5500
+   ]
+  ],
+  "answer": {
+   "cost": 40600,
+   "free": 14250,
+   "price": 26350,
+   "missing": []
+  }
+ },
+ {
+  "id": "11-four-years",
+  "rows": [
+   [
+    "Ferry Scholarship",
+    "grant",
+    15000
+   ],
+   [
+    "Direct Unsubsidized Loan",
+    "loan",
+    5500
+   ],
+   [
+    "Cost of attendance",
+    "coa",
+    44800
+   ]
+  ],
+  "answer": {
+   "cost": 44800,
+   "free": 15000,
+   "price": 29800,
+   "missing": []
+  }
+ },
+ {
+  "id": "12-mixed-heading",
+  "rows": [
+   [
+    "Drummond Access Award",
+    "ask",
+    4000
+   ],
+   [
+    "Federal Stafford Unsubsidized",
+    "loan",
+    2000
+   ],
+   [
+    "Family Education Financing",
+    "loan",
+    6000
+   ],
+   [
+    "Tuition and fees",
+    "tuition",
+    11300
+   ],
+   [
+    "Residence hall",
+    "housing",
+    6900
+   ],
+   [
+    "Dining plan",
+    "food",
+    4700
+   ]
+  ],
+  "answer": {
+   "cost": 22900,
+   "free": 0,
+   "price": "ask",
+   "missing": [
+    "books",
+    "travel",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "13-semester-only",
+  "rows": [
+   [
+    "Tuition",
+    "tuition",
+    18800
+   ],
+   [
+    "Housing and food",
+    "housing",
+    10400
+   ],
+   [
+    "Wexcombe Grant",
+    "grant",
+    8000
+   ],
+   [
+    "Direct Subsidized Loan",
+    "loan",
+    3500
+   ]
+  ],
+  "answer": {
+   "cost": 29200,
+   "free": 8000,
+   "price": 21200,
+   "missing": [
+    "books",
+    "travel",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "14-two-pages",
+  "rows": [
+   [
+    "PRESIDENT'S SCHOLARSHIP",
+    "grant",
+    10000
+   ],
+   [
+    "FED DIRECT SUB LOAN",
+    "loan",
+    3500
+   ],
+   [
+    "FED DIRECT UNSUB LOAN",
+    "loan",
+    2000
+   ],
+   [
+    "FED WORK STUDY",
+    "work",
+    2000
+   ],
+   [
+    "TOTAL OFFERED",
+    "total",
+    17500
+   ],
+   [
+    "TUITION/FEES",
+    "tuition",
+    29310
+   ],
+   [
+    "ROOM/BOARD",
+    "housing",
+    12480
+   ],
+   [
+    "BOOKS",
+    "books",
+    1000
+   ],
+   [
+    "TRANSPORTATION",
+    "travel",
+    1250
+   ],
+   [
+    "PERSONAL",
+    "personal",
+    1900
+   ],
+   [
+    "TOTAL",
+    "total",
+    45940
+   ]
+  ],
+  "answer": {
+   "cost": 45940,
+   "free": 10000,
+   "price": 35940,
+   "missing": []
+  }
+ },
+ {
+  "id": "15-boxes",
+  "rows": [
+   [
+    "Larkmoor Grant",
+    "grant",
+    12900
+   ],
+   [
+    "State Scholarship",
+    "grant",
+    5000
+   ],
+   [
+    "Cost of attendance",
+    "coa",
+    43150
+   ],
+   [
+    "Grants and scholarships",
+    "total",
+    17900
+   ],
+   [
+    "Net price",
+    "total",
+    25250
+   ]
+  ],
+  "answer": {
+   "cost": 43150,
+   "free": 17900,
+   "price": 25250,
+   "missing": []
+  }
+ },
+ {
+  "id": "16-footnotes",
+  "rows": [
+   [
+    "Hollow Grant",
+    "grant",
+    6500
+   ],
+   [
+    "Dean's Award",
+    "ask",
+    4000
+   ],
+   [
+    "PLUS",
+    "parent",
+    10000
+   ],
+   [
+    "Billed costs",
+    "tuition",
+    39800
+   ]
+  ],
+  "answer": {
+   "cost": 39800,
+   "free": 6500,
+   "price": "ask",
+   "missing": [
+    "books",
+    "travel",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "17-right-column-names",
+  "rows": [
+   [
+    "Tuition for two semesters",
+    "tuition",
+    1850
+   ],
+   [
+    "Fees",
+    "tuition",
+    420
+   ],
+   [
+    "Books and supplies",
+    "books",
+    900
+   ],
+   [
+    "Transportation",
+    "travel",
+    1300
+   ],
+   [
+    "Federal Pell Grant",
+    "grant",
+    3700
+   ]
+  ],
+  "answer": {
+   "cost": 4470,
+   "free": 3700,
+   "price": 770,
+   "missing": [
+    "housing",
+    "food",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "18-each-term-its-own-table",
+  "rows": [
+   [
+    "Federal Pell Grant",
+    "grant",
+    6000
+   ],
+   [
+    "Sablewood Grant",
+    "grant",
+    9000
+   ],
+   [
+    "Direct Unsubsidized Loan",
+    "loan",
+    2000
+   ],
+   [
+    "Cost of attendance",
+    "coa",
+    33700
+   ]
+  ],
+  "answer": {
+   "cost": 33700,
+   "free": 15000,
+   "price": 18700,
+   "missing": []
+  }
+ },
+ {
+  "id": "19-summary-then-detail",
+  "rows": [
+   [
+    "Cost of attendance",
+    "coa",
+    52600
+   ],
+   [
+    "Scholarships",
+    "total",
+    21000
+   ],
+   [
+    "Loans",
+    "total",
+    5500
+   ],
+   [
+    "Ravensholt Scholarship",
+    "grant",
+    18000
+   ],
+   [
+    "Alumni Scholarship",
+    "grant",
+    3000
+   ],
+   [
+    "Direct Subsidized Loan",
+    "loan",
+    3500
+   ],
+   [
+    "Direct Unsubsidized Loan",
+    "loan",
+    2000
+   ]
+  ],
+  "answer": {
+   "cost": 52600,
+   "free": 21000,
+   "price": 31600,
+   "missing": []
+  }
+ },
+ {
+  "id": "20-inline-list",
+  "rows": [
+   [
+    "Tuition",
+    "tuition",
+    21000
+   ],
+   [
+    "Fees",
+    "tuition",
+    1250
+   ],
+   [
+    "Housing",
+    "housing",
+    7300
+   ],
+   [
+    "Food",
+    "food",
+    4900
+   ],
+   [
+    "Garrow Grant",
+    "grant",
+    9000
+   ],
+   [
+    "Federal Pell Grant",
+    "grant",
+    5100
+   ],
+   [
+    "Direct Subsidized Loan",
+    "loan",
+    3500
+   ]
+  ],
+  "answer": {
+   "cost": 34450,
+   "free": 14100,
+   "price": 20350,
+   "missing": [
+    "books",
+    "travel",
+    "personal"
+   ]
+  }
+ },
+ {
+  "id": "21-label-above",
+  "rows": [
+   [
+    "Cost of attendance",
+    "coa",
+    46200
+   ],
+   [
+    "Isley Scholarship",
+    "grant",
+    14000
+   ],
+   [
+    "Direct Unsubsidized Loan",
+    "loan",
+    5500
+   ]
+  ],
+  "answer": {
+   "cost": 46200,
+   "free": 14000,
+   "price": 32200,
+   "missing": []
+  }
+ },
+ {
+  "id": "22-dashes-usd",
+  "rows": [
+   [
+    "Tuition and fees",
+    "tuition",
+    27400
+   ],
+   [
+    "Housing and meals",
+    "housing",
+    11900
+   ],
+   [
+    "Books, transportation, personal",
+    "books",
+    3000
+   ],
+   [
+    "Norbury Award",
+    "ask",
+    6000
+   ],
+   [
+    "Pell Grant",
+    "grant",
+    2100
+   ]
+  ],
+  "answer": {
+   "cost": 42300,
+   "free": 2100,
+   "price": "ask",
+   "missing": []
+  }
+ }
+]
