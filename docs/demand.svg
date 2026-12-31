@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="Our estimate. Income a month from 1,000 trials at five prices: $49 gives $3,675, $79 gives $5,372, $119 gives $6,664, $199 gives $5,373, $299 gives $3,588." font-family="Verdana, sans-serif" fill="#2b1e66">
+<rect width="720" height="330" fill="#fff"/><text x="24" y="34" font-size="16" font-weight="600">Income a month from 1,000 programs that start a trial (our estimate)</text>
+<rect x="60" y="164" width="84" height="114" fill="#d9d4f0" stroke="#2b1e66" stroke-width="2"/><g text-anchor="middle" font-size="15"><text x="102" y="155">$3,675</text><text x="102" y="299">$49</text><text x="102" y="319">75 stay</text></g>
+<rect x="190" y="112" width="84" height="166" fill="#d9d4f0" stroke="#2b1e66" stroke-width="2"/><g text-anchor="middle" font-size="15"><text x="232" y="103">$5,372</text><text x="232" y="299">$79</text><text x="232" y="319">68 stay</text></g>
+<rect x="320" y="72" width="84" height="206" fill="#a6f08c" stroke="#2b1e66" stroke-width="2"/><g text-anchor="middle" font-size="15"><text x="362" y="63" font-weight="700">$6,664</text><text x="362" y="299">$119</text><text x="362" y="319">56 stay</text></g>
+<rect x="450" y="112" width="84" height="166" fill="#d9d4f0" stroke="#2b1e66" stroke-width="2"/><g text-anchor="middle" font-size="15"><text x="492" y="103">$5,373</text><text x="492" y="299">$199</text><text x="492" y="319">27 stay</text></g>
+<rect x="580" y="167" width="84" height="111" fill="#d9d4f0" stroke="#2b1e66" stroke-width="2"/><g text-anchor="middle" font-size="15"><text x="622" y="158">$3,588</text><text x="622" y="299">$299</text><text x="622" y="319">12 stay</text></g>
+<path d="M40 278h650" stroke="#2b1e66" stroke-width="2"/></svg>
