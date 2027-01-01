@@ -17,7 +17,7 @@ export default function Page() {
       <h2>What we use it for</h2><p>To show you the lists and pages, and to keep the service safe. No advertising, no tracking by other companies, no sale of data, nothing to colleges or lenders, and no training of models with it.</p>
       <h2>Cookies</h2><p>One, to keep you signed in.</p>
       <h2>How long</h2>
-      <ul><li>Until you delete the letter, the student or the program. Deleting a student deletes their letters and takes their name and amounts out of the history. Only if another student has the same name do those history lines stay.</li><li>Sample caseloads: 24 hours.</li><li>Backups are replaced on a schedule, so deleted data leaves them later.</li></ul>
+      <ul><li>Until you delete the letter, the student or the program. Once a letter is confirmed, only an owner can delete it or the student. Deleting a student deletes their letters and takes their name and amounts out of the history. Only if another student has the same name do those history lines stay.</li><li>Sample caseloads: 24 hours.</li><li>Backups are replaced on a schedule, so deleted data leaves them later.</li></ul>
       <h2>Your rights</h2><p>You can see, correct, download and delete your data in the app. A student or parent should ask the program first. If that doesn&apos;t help, <Link href="/contact">write to us</Link>.</p>
     </main>
   );

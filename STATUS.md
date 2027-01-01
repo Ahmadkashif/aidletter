@@ -3,7 +3,7 @@
 aidletter, first version. Checked January 1, 2027. Port 5205.
 
 ## Tests
-- Unit and API: 292 passed, 13 files, also from a clean copy with `npm ci`.
+- Unit and API: 298 passed, 14 files, also from a clean copy with `npm ci`.
 - Browser: 28 passed, 14 journeys on laptop and phone, against a production build.
 - `npm audit`: 0 known problems.
 - A backup was restored into an empty folder, and an account in it could sign in and see its student.

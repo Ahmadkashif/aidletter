@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "History" };
 /** "score 44, day 2026-10-05" from what was stored. */
 function plain(text: string | null): string {
   if (!text) return "";
-  try { const v = JSON.parse(text) as unknown; return v && typeof v === "object" ? Object.entries(v).filter(([, x]) => x !== "" && x !== null).map(([k, x]) => (k === "text" ? String(x) : `${k} ${x}`)).join(", ") : String(v); } catch { return text; }
+  try { const v = JSON.parse(text) as unknown; return v && typeof v === "object" ? Object.entries(v).filter(([, x]) => x !== "" && x !== null).map(([k, x]) => (k === "text" ? String(x) : Array.isArray(x) ? `lines ${x.map((l: { name: string; year: number }) => `${l.name} $${l.year.toLocaleString("en-US")}`).join("; ") || "none"}` : `${k.replaceAll("_", " ")} ${x}`)).join(", ") : String(v); } catch { return text; }
 }
 
 export default async function Page() {
