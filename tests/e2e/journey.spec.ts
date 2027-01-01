@@ -208,7 +208,10 @@ test("an adviser sees only their own students; reset, export, delete", async ({ 
   await page.getByRole("link", { name: "Birch" }).click(); await page.waitForURL("**/students/*");
   const birch = page.url();
   await openMenu(page);
-  await page.getByRole("link", { name: "Program", exact: true }).click();
+  await page.getByRole("link", { name: "Program", exact: true }).click(); await page.waitForURL("**/app/settings");
+  // The zone came from the browser when the workspace was made.
+  const zone = page.getByRole("combobox", { name: "Time zone" }); await expect(zone).toHaveValue(await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone));
+  await zone.selectOption("America/Los_Angeles"); await page.getByRole("button", { name: "Save time zone" }).click(); await expect(page.getByText("Saved.")).toBeVisible(); await page.reload(); await expect(zone).toHaveValue("America/Los_Angeles");
   await page.getByLabel("Email of the person to invite").fill(guest);
   await page.getByRole("button", { name: "Invite", exact: true }).click();
   await expect(page.getByText(guest)).toBeVisible();
@@ -230,6 +233,7 @@ test("an adviser sees only their own students; reset, export, delete", async ({ 
   await expect(theirs.getByRole("link", { name: "Birch" })).toBeVisible();
   await expect(theirs.getByText("Ash")).toHaveCount(0);
   await theirs.goto("/app/settings");
+  await expect(theirs.getByText("Pacific. An owner can change it.")).toBeVisible(); await expect(theirs.getByRole("combobox", { name: "Time zone" })).toHaveCount(0);
   await expect(theirs.getByRole("button", { name: "Delete program" })).toHaveCount(0);
   await theirs.goto("/app/history");
   await expect(theirs.getByText(/only an owner/i)).toBeVisible();
