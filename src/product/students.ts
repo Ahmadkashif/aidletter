@@ -5,11 +5,16 @@ import { db } from "../server/db.ts";
 import { notFound, Oops } from "../server/errors.ts";
 import { assertRoom } from "../server/plans.ts";
 import type { Workspace } from "../server/workspace.ts";
+import { assertCanDelete } from "./finished.ts";
 
-export type Student = { id: string; name: string; note: string; adviser_id: string | null; year: 1 | 2 | 3 | 4; independent: number; living: Living; lang: "en" | "es"; chosen_id: string | null; created_at: string };
+export type Student = { id: string; name: string; note: string; adviser_id: string | null; year: 1 | 2 | 3 | 4; independent: number; living: Living; lang: "en" | "es"; chosen_id: string | null; finished_at: string | null; created_at: string };
 /** `added`: the adviser put this line in, it is not on the letter. */
 export type Line = Item & { added?: boolean; columns?: { name: string; v: number }[] };
-export type OfferRow = { id: string; student_id: string; college: string; lines: string; checked_at: string | null; checked_by: string | null; created_at: string };
+export type OfferRow = { id: string; student_id: string; college: string; lines: string; checked_at: string | null; checked_by: string | null; finished_at: string | null; created_at: string };
+/** A letter as somebody confirmed it, before it was changed. */
+export type ConfirmedRow = { id: string; offer_id: string; college: string; lines: string; checked_at: string; checked_by: string; changed_by: string; created_at: string };
+/** Why only an owner can delete a letter or a student. */
+export const LETTER = "This letter was confirmed.", STUDENT = "A letter of this student was confirmed.";
 export type OfferView = Omit<OfferRow, "lines"> & { lines: Line[]; price: Price | null };
 
 const Name = z.string().trim().min(1, "Type a first name or nickname").max(60);
@@ -86,26 +91,34 @@ export function addOffer(ws: Workspace, given: z.infer<typeof NewOffer>) {
   ws.record("letter.added", `${student.name}, ${given.college}`, undefined, { lines: given.lines, checked: given.checked });
   return view(o, student);
 }
+/** This letter as it was confirmed before, newest first. */
+export const confirmedBefore = (ws: Workspace, offer: string) => ws.data.list<ConfirmedRow>("confirmed_offer", { where: { offer_id: offer }, desc: true });
 export function changeOffer(ws: Workspace, id: string, given: z.infer<typeof OfferChange>) {
   const { offer, student } = offerOf(ws, id), lines = given.lines ?? (JSON.parse(offer.lines) as Line[]);
   // Changing a line opens the letter again, unless it is confirmed in the same step.
   const checked = given.checked ?? (given.lines ? false : !!offer.checked_at);
   if (checked) ready(lines);
-  const o = ws.data.update<OfferRow>("offer", id, { ...(given.college ? { college: given.college } : {}), lines: JSON.stringify(lines), ...(checked && !given.lines && offer.checked_at ? {} : stamp(ws, checked)) }, "That offer");
-  ws.record(checked ? "letter.checked" : "letter.changed", `${student.name}, ${o.college}`, { college: offer.college, lines: JSON.parse(offer.lines) }, { college: o.college, lines });
-  return view(o, student);
+  const before = { college: offer.college, lines: JSON.parse(offer.lines), ...(offer.checked_at && { checked_by: offer.checked_by, checked_at: offer.checked_at }) };
+  return db().transaction(() => {
+    if (offer.checked_at && (!checked || JSON.stringify(lines) !== offer.lines || (given.college ?? offer.college) !== offer.college)) ws.data.insert("confirmed_offer", { offer_id: id, college: offer.college, lines: offer.lines, checked_at: offer.checked_at, checked_by: offer.checked_by ?? "", changed_by: ws.userName });
+    const o = ws.data.update<OfferRow>("offer", id, { ...(given.college ? { college: given.college } : {}), lines: JSON.stringify(lines), ...(checked && !given.lines && offer.checked_at ? {} : stamp(ws, checked)) }, "That offer");
+    ws.record(checked ? "letter.checked" : "letter.changed", `${student.name}, ${o.college}`, before, { college: o.college, lines });
+    return view(o, student);
+  })();
 }
 export function removeOffer(ws: Workspace, id: string) {
   const { offer, student } = offerOf(ws, id);
+  assertCanDelete(ws, offer, LETTER);
   db().transaction(() => {
     if (student.chosen_id === id) ws.data.update("student", student.id, { chosen_id: null });
     ws.data.remove("offer", id);
-    ws.record("letter.deleted", `${student.name}, ${offer.college}`);
+    ws.record("letter.deleted", `${student.name}, ${offer.college}`, { college: offer.college, lines: JSON.parse(offer.lines), checked_by: offer.checked_by, checked_at: offer.checked_at });
   })();
 }
 /** Deletes a student, and takes their name and amounts out of the history. Names shared with another student are left alone. */
 export function removeStudent(ws: Workspace, id: string) {
   const student = studentOf(ws, id);
+  assertCanDelete(ws, student, STUDENT);
   db().transaction(() => {
     const names = new Set([student.name]), renamed = db().prepare("select before, after from audit where workspace_id = ? and action = 'student.changed' and before is not null order by id desc").all(ws.id) as { before: string; after: string }[];
     for (const r of renamed) { const was = JSON.parse(r.before) as Student, now = JSON.parse(r.after) as Student; if (now.id === id) names.add(was.name).add(now.name); }
