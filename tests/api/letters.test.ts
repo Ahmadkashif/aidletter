@@ -71,7 +71,7 @@ test("deleting a student takes their name and amounts out of the history", async
 test("the spreadsheet can't run a formula, and bad amounts are refused", async () => {
   const p = await signUp(), { student } = await studentWithLetter(p, "=HYPERLINK(1)");
   expect(await (await p.get("/api/caseload")).text()).toContain("'=HYPERLINK(1)");
-  for (const year of [-1, 1e9, "ten", null]) expect((await p.post("/api/offers", { student_id: student.id, college: "x", lines: [{ name: "Grant", kind: "grant", year }] })).status).toBe(400);
+  for (const year of [-1e9, 1e9, "ten", null]) expect((await p.post("/api/offers", { student_id: student.id, college: "x", lines: [{ name: "Grant", kind: "grant", year }] })).status).toBe(400);
   expect((await p.post("/api/offers", { student_id: student.id, college: "x", lines: [{ name: "Grant", kind: "gift", year: 1 }] })).status).toBe(400);
 });
 
@@ -81,4 +81,27 @@ test("the list never calls a gap the smallest while a letter leaves out costs", 
   expect(say()).toEqual({ stand: "gap", words: "Every letter leaves out costs" });
   await p.ok("POST", "/api/offers", { student_id: student.id, college: "Elm", lines: whole, checked: true });
   expect(say()).toEqual({ stand: "gap", words: "$19,500 a year to find at Elm. One letter leaves out costs" });
+});
+
+test("money that was taken back counts against the free money, and never below nothing", async () => {
+  const p = await signUp(), { student } = await studentWithLetter(p), gift = { name: "Elm Grant", kind: "grant", year: 10000 }, back = { name: "Less: reduction of grant", kind: "grant", year: -2000 }, tuition = { name: "Tuition", kind: "tuition", year: 30000 };
+  const save = (all: object[], checked = true) => p.post("/api/offers", { student_id: student.id, college: "Elm", lines: all, checked });
+  const { offer } = await (await save([tuition, gift, back])).json();
+  expect(offer.price).toMatchObject({ cost: 30000, grants: 8000, price: 22000 });
+  expect(offer.price.notes).toContainEqual({ is: "minus", name: "Less: reduction of grant", year: 2000, what: "grant" });
+  const no = await save([tuition, back]); expect([no.status, (await no.json()).error]).toEqual([400, "The free money can't add up to less than nothing. Check the lines with a minus."]);
+  expect((await save([{ name: "Net price", kind: "total", year: -5 }, tuition], false)).status).toBe(400);
+});
+
+test("a letter with one amount for the costs isn't whole, on the list and in the spreadsheet", async () => {
+  const p = await signUp(), { students: [s] } = await p.ok("POST", "/api/students", { names: ["Cleo"] });
+  const { offer } = await p.ok("POST", "/api/offers", { student_id: s.id, college: "Cedar", lines: [{ name: "Total cost", kind: "coa", year: 34000 }, { name: "Cedar Grant", kind: "grant", year: 10000 }], checked: true });
+  expect(offer.price).toMatchObject({ price: 24000, whole: false, unsaid: true });
+  const csv = await (await p.get("/api/caseload")).text(); expect(csv).toContain("Every letter leaves out costs"); expect(csv).toContain("not said: housing, food, books, travel, personal");
+});
+
+test("a letter that was confirmed with a declined grant in it now says so", async () => {
+  const p = await signUp(), { student } = await studentWithLetter(p);
+  const { offer } = await p.ok("POST", "/api/offers", { student_id: student.id, college: "Elm", lines: [{ name: "Cost of attendance", kind: "coa", year: 30000 }, { name: "Merit Scholarship (declined)", kind: "grant", year: 6000 }], checked: true });
+  expect(offer.price.notes).toEqual([{ is: "doubt", name: "Merit Scholarship (declined)", year: 6000, why: "gone" }]);
 });

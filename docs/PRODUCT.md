@@ -23,9 +23,9 @@ In March and April each student holds two to six aid offers. Each one is laid ou
 |---|---|
 | 1 | On made-up letters written by someone who hasn't seen the reader, every money line is either read right or put in front of a person. We publish the scores, good or bad |
 | 2 | No price reaches the app, the family page or an export until a person has confirmed every line the reader marked |
-| 3 | Loans and work are never taken off the price. The page shows them after it |
+| 3 | Loans and work are never taken off the price. The page shows them after it. Only money that is certain for this one year counts as free, and a minus is taken off |
 | 4 | Fall and spring amounts, three terms, and totals first or last all give the right year amount |
-| 5 | If a letter leaves out a cost, the comparison says so and doesn't call that college cheaper |
+| 5 | If a letter leaves out a cost, or gives one total and doesn't say what is in it, the comparison says so and doesn't call that college cheaper |
 | 6 | Federal loan limits come from a dated table with its source, for each year in school and for dependent and independent students. A line over a limit gets a warning |
 | 7 | Letters are read in the browser. The file is never sent, and a browser test watches every request |
 | 8 | Nothing counts in a comparison until a person has confirmed the letter |

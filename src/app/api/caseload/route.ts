@@ -10,7 +10,7 @@ export const GET = api(({ ws }) => {
   for (const s of studentsOf(ws)) {
     const offers = offersOf(ws, s), { words } = standing(s, offers);
     if (!offers.length) rows.push([s.name, words, ...Array<null>(11).fill(null)]);
-    for (const { price: p, ...o } of offers) rows.push([s.name, words, o.college, p ? "yes" : "no", s.chosen_id === o.id ? "yes" : "", p?.cost ?? null, p?.grants ?? null, p?.price ?? null, p?.loans ?? null, p?.parent ?? null, p?.work ?? null, p?.left ?? null, p ? p.missing.join(", ") : null]);
+    for (const { price: p, ...o } of offers) rows.push([s.name, words, o.college, p ? "yes" : "no", s.chosen_id === o.id ? "yes" : "", p?.cost ?? null, p?.grants ?? null, p?.price ?? null, p?.loans ?? null, p?.parent ?? null, p?.work ?? null, p?.left ?? null, p ? `${p.unsaid ? "not said: " : ""}${p.missing.join(", ")}` : null]);
   }
   return download(`\uFEFF${rows.map((r) => r.map(cell).join(",")).join("\r\n")}\r\n`, `students-${today(ws)}.csv`, "text/csv; charset=utf-8");
 }, { always: true });

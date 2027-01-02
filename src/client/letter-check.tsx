@@ -12,7 +12,9 @@ type Box = [number, number, number, number];
 type Row = { key: number; name: string; kind: Kind; loan?: Loan | null; amount: string; sure: boolean; why?: string; page?: number; box?: Box; loose?: boolean; added?: boolean; mine?: boolean; columns?: Column[] };
 type Given = { name: string; kind: Kind; loan?: Loan | null; year: number; added?: boolean; open?: boolean; columns?: Column[] };
 const groups: [string, Kind[]][] = [["Aid", ["grant", "loan", "parent", "work"]], ["Costs", COSTS], ["Other", ["coa", "total", "family", "skip"]]];
-const amountOf = (s: string) => Number(s.replace(/[$,\s]/g, ""));
+/** "-$2,000" and "($2,000)" take money off. */
+const amountOf = (s: string) => Number(s.replace(/[$,\s]/g, "").replace(/[−–]/g, "-").replace(/^\((.+)\)$/, "-$1").replace(/^-+/, "-"));
+const canBeLess = (k: Kind) => k === "ask" || ["grant", "loan", "parent", "work", ...COSTS].includes(k);
 const start: [string, Kind, Loan?][] = [["Tuition and fees", "tuition"], ["Housing", "housing"], ["Food", "food"], ["Books and supplies", "books"], ["Transportation", "travel"], ["Personal costs", "personal"], ["Federal Pell Grant", "grant"], ["College grant or scholarship", "grant"], ["State grant", "grant"], ["Direct Subsidized Loan", "loan", "sub"], ["Direct Unsubsidized Loan", "loan", "unsub"], ["Work-study", "work"]];
 
 /** The part of the page a line came from: its start and its end, so that the name and the amount both fit on a phone. */
@@ -30,7 +32,7 @@ export function LetterCheck({ student, living, saveTo, back, saved, samples }: {
   samples?: { name: string; file: string }[];
 }) {
   const next = useRef(0), key = () => next.current++;
-  const [rows, setRows] = useState<Row[] | null>(() => saved ? saved.lines.map((l) => ({ ...l, key: key(), amount: l.columns && !l.year ? "" : String(l.year), sure: !l.open && l.kind !== "ask" })) : null);
+  const [rows, setRows] = useState<Row[] | null>(() => saved ? saved.lines.map((l) => ({ ...l, key: key(), amount: l.columns && !l.year ? "" : String(l.year), sure: !l.open && l.kind !== "ask", why: l.open ? label(l.name).why : undefined })) : null);
   const [college, setCollege] = useState(saved?.college ?? ""), [sheets, setSheets] = useState<Sheet[]>([]), [photo, setPhoto] = useState(false);
   const [busy, setBusy] = useState(""), [error, setError] = useState(""), [on, setOn] = useState<number | null>(null), [over, setOver] = useState(false);
   const pages = useRef<HTMLDivElement>(null), urls = useRef<string[]>([]), top = useRef<HTMLHeadingElement>(null);
@@ -77,7 +79,7 @@ export function LetterCheck({ student, living, saveTo, back, saved, samples }: {
   );
 
   const todo = (r: Row) => !r.sure && !r.mine;
-  const filled = rows.filter((r) => r.amount.trim() !== "" || todo(r)), bad = filled.find((r) => !Number.isFinite(amountOf(r.amount)) || amountOf(r.amount) < 0);
+  const filled = rows.filter((r) => r.amount.trim() !== "" || todo(r)), bad = filled.find((r) => !Number.isFinite(amountOf(r.amount)) || (amountOf(r.amount) < 0 && !canBeLess(r.kind)));
   const items: Given[] = filled.map((r) => ({ name: r.name.trim(), kind: r.kind, loan: r.kind === "loan" || r.kind === "parent" ? r.loan ?? "other" : null, year: Number.isFinite(amountOf(r.amount)) ? amountOf(r.amount) : 0, ...(r.added ? { added: true } : {}), ...(todo(r) ? { open: true, ...(r.columns ? { columns: r.columns } : {}) } : {}) }));
   const p = price(items, student, living), left = rows.filter(todo).length;
   const loose = rows.filter((r) => r.loose), look = rows.filter((r) => !r.loose && !r.sure), rest = rows.filter((r) => !r.loose && r.sure);
@@ -85,7 +87,7 @@ export function LetterCheck({ student, living, saveTo, back, saved, samples }: {
   async function save(checked: boolean) {
     setError("");
     if (!college.trim()) return setError("Type the college's name first.");
-    if (bad) return setError(`"${bad.amount}" isn't an amount. Use numbers only.`);
+    if (bad) return setError(`"${bad.amount}" isn't an amount we can use. Use numbers only. A minus works only for a cost or for aid.`);
     if (items.some((i) => !i.name)) return setError("Every line needs a name.");
     if (checked && left) { document.querySelector<HTMLElement>("[data-todo] select")?.focus(); return setError(`${left} marked ${left === 1 ? "line is" : "lines are"} still to be confirmed. Press "That's right" beside each one after you have looked at it.`); }
     setBusy("Saving");

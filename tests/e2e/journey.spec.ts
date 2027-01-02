@@ -148,6 +148,41 @@ test("a payment plan listed as aid never becomes a cost", async ({ page }) => {
   await expect(sum).toContainText("Price so far: $37,000");
 });
 
+test("declined money, a reduction and missing costs: three letters, and only complete ones are ranked", async ({ page }, info) => {
+  const make = async (college: string, costs: [string, string][], aid: [string, string][]) => {
+    const table = (rows: [string, string][]) => `<table style="width:420px">${rows.map(([a, b]) => `<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`).join("")}</table>`;
+    await page.setContent(`<h1>${college} College</h1><h3>Estimated costs</h3>${table(costs)}<h3>Grants and scholarships</h3>${table(aid)}`);
+    const file = info.outputPath(`${college}.pdf`); writeFileSync(file, await page.pdf()); return file;
+  };
+  const all: [string, string][] = [["Tuition and fees", "$26,000"], ["Housing", "$6,000"], ["Food", "$4,000"], ["Books and supplies", "$1,000"], ["Transportation", "$1,000"], ["Personal costs", "$2,000"]];
+  const alder = await make("Alder", all, [["Alder Grant", "$10,000"], ["Merit Scholarship (declined)", "$6,000"], ["State Grant - not eligible", "$4,000"]]);
+  const dogwood = await make("Dogwood", all, [["Dogwood Grant", "$9,000"], ["Less: reduction of grant", "-$2,000"]]);
+  const cedar = await make("Cedar", [["Tuition and fees", "$26,000"], ["Housing and food", "$8,000"], ["Total cost", "$34,000"]], [["Cedar Grant", "$10,000"]]);
+  await signUp(page); await addStudents(page, "Ines"); const student = page.url(), sum = page.locator(".sum"), save = async () => { await page.getByRole("button", { name: "These lines match the letter" }).click(); await page.waitForURL(student); };
+
+  await letter(page, alder);
+  await expect(sum).toContainText("No price yet. 2 lines left to confirm");
+  await right(page, /That's right, Merit Scholarship/).click();
+  await expect(sum.getByRole("alert")).toContainText('Choose what "Merit Scholarship (declined)" is first.');
+  await expect(page.getByText("These words say this money may not be given.").first()).toBeVisible();
+  await checkPage(page); if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/doubt-${info.project.name}.png`, fullPage: true });
+  for (const n of ["Merit Scholarship", "State Grant"]) { await kind(page, new RegExp(`What it is, ${n}`)).selectOption("skip"); await right(page, new RegExp(`That's right, ${n}`)).click(); }
+  await expect(sum).toContainText("Price for the year: $30,000"); await save();
+
+  await letter(page, dogwood);
+  await expect(page.getByLabel(/Amount for the year, Less/)).toHaveValue("-2000");
+  await right(page, /That's right, Less/).click();
+  await expect(sum).toContainText("Price for the year: $33,000"); await expect(sum).toContainText("takes $2,000 off the free money"); await save();
+
+  await letter(page, cedar);
+  await expect(sum).toContainText("Price so far: $24,000"); await expect(sum).toContainText("The letter leaves out books, transportation and personal costs"); await save();
+  await expect(page.locator(".offers h3")).toHaveText(["Alder College", "Dogwood College", "Cedar College"]);
+  await expect(page.getByText("so these prices can't be ranked")).toBeVisible(); await expect(page.getByText("The lowest price is")).toHaveCount(0);
+  await checkPage(page); if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/compare-${info.project.name}.png`, fullPage: true });
+  await page.goto(`${student}/family?lang=es`); await expect(page.locator(".family")).toContainText("quita $2,000 del dinero gratis"); await expect(page.locator(".family")).toContainText("Sin libros, transporte y gastos personales"); await checkPage(page);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/family-${info.project.name}.png`, fullPage: true });
+});
+
 test("a table inside a picture on a page of text is read, and marks every line", async ({ page }, info) => {
   await page.setContent(`<h1>Elmhollow College</h1><p>Dear student, here is your offer.</p><table><tr><td>Tuition and fees</td><td>$31,000</td></tr><tr><td>Housing and food</td><td>$12,000</td></tr></table><p>Your awards are below.</p><img>`);
   await page.evaluate(() => {

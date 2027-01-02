@@ -18,6 +18,15 @@ export const costWords = (k: Kind[], lang: Lang) => list(k.map((x) => cost[lang]
 export function say(n: Note, lang: Lang = "en"): string {
   const es = lang === "es";
   switch (n.is) {
+    case "unsaid": return es ? `La carta da una sola cantidad para los costos, "${n.name}", y no dice si incluye ${costWords(n.costs, lang)}. Si no los incluye, el precio real es más alto.` : `The letter gives one amount for the costs, "${n.name}", and doesn't say if it includes ${costWords(n.costs, lang)}. If it doesn't, the real price is higher.`;
+    case "minus": {
+      const w = { grant: ["the free money", "del dinero gratis"], loan: ["the loans", "de los préstamos"], work: ["the pay from a job", "del sueldo del trabajo"], cost: ["the costs", "de los costos"] }[n.what][es ? 1 : 0];
+      return es ? `"${n.name}" quita ${usd(n.year)} ${w}.` : `"${n.name}" takes ${usd(n.year)} off ${w}.`;
+    }
+    case "doubt": {
+      const w = { gone: ["its name says it may not be given", "su nombre dice que quizás no se dé"], if: ["its name says something has to be true or settled first", "su nombre dice que antes debe cumplirse o decidirse algo"], years: ["its name says it may be for more than one year, or for another year", "su nombre dice que puede ser para más de un año, o para otro año"] }[n.why][es ? 1 : 0];
+      return es ? `"${n.name}" (${usd(n.year)}) está contado como dinero gratis, pero ${w}. Pregunte a la universidad.` : `"${n.name}" (${usd(n.year)}) is counted as free money, but ${w}. Ask the college.`;
+    }
     case "unclear": return es ? `La carta no dice qué es ${list(n.names.map((x) => `"${x}"`), lang)}. Puede ser dinero gratis o un préstamo. No mostramos un precio hasta saberlo.` : `The letter doesn't say what ${list(n.names.map((x) => `"${x}"`), lang)} is. It could be free money or a loan. No price is shown until you know.`;
     case "unsure": return es ? `Hay ${n.count} ${n.count === 1 ? "línea" : "líneas"} por confirmar. No mostramos un precio hasta que alguien las revise.` : `${n.count} marked ${n.count === 1 ? "line is" : "lines are"} still to be confirmed. No price is shown until a person has looked at each one.`;
     case "loose": return es ? `Hay ${n.count} ${n.count === 1 ? "cantidad" : "cantidades"} en la carta sin clasificar. No mostramos un precio hasta que alguien las revise.` : `${n.count} ${n.count === 1 ? "amount" : "amounts"} on the letter ${n.count === 1 ? "has" : "have"} no place yet. No price is shown until someone has looked at ${n.count === 1 ? "it" : "them"}.`;
@@ -46,6 +55,9 @@ export function say(n: Note, lang: Lang = "en"): string {
 /** The question to send to the aid office, or null when there is nothing to ask. */
 export function ask(n: Note): string | null {
   switch (n.is) {
+    case "unsaid": return `Does "${n.name}" include ${costWords(n.costs, "en")}? If not, what do you estimate for them for the year?`;
+    case "minus": return n.what === "grant" ? `Why does "${n.name}" take ${usd(n.year)} off the grants, and is that final?` : null;
+    case "doubt": return n.why === "gone" ? `Is "${n.name}" (${usd(n.year)}) still part of the offer?` : n.why === "if" ? `What has to happen before "${n.name}" (${usd(n.year)}) is certain?` : `How much of "${n.name}" (${usd(n.year)}) is for this one year?`;
     case "unclear": return n.names.map((x) => `Is "${x}" a grant or scholarship, or does it have to be repaid?`).join(" ");
     case "no-cost": return "What is the full cost of attendance for the year, with housing, food, books, transportation and personal costs?";
     case "missing": return `What do you estimate for ${costWords(n.costs, "en")} for the year?`;
