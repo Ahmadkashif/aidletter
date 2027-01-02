@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { KINDS, type Kind } from "../engine/kinds.ts";
+import { COSTS, KINDS, type Kind } from "../engine/kinds.ts";
 import { type Item, type Living, price, type Price } from "../engine/price.ts";
 import { db } from "../server/db.ts";
 import { notFound, Oops } from "../server/errors.ts";
@@ -22,10 +22,10 @@ export const StudentChange = z.object({ name: Name, note: z.string().trim().max(
 export const NewStudents = z.object({ names: z.array(Name).min(1, "Type at least one name").max(500, "Add at most 500 at a time"), adviser_id: z.string().max(60).nullish() });
 const OneLine = z.object({
   name: z.string().trim().min(1, "Every line needs a name").max(120), kind: z.enum(Object.keys(KINDS) as [Kind, ...Kind[]]),
-  loan: z.enum(["sub", "unsub", "plus", "other"]).nullish(), year: z.number("Type an amount").min(0, "An amount can't be under 0").max(500_000, "That amount is too big"), added: z.boolean().optional(),
+  loan: z.enum(["sub", "unsub", "plus", "other"]).nullish(), /** Under 0 for a line that takes money off. */ year: z.number("Type an amount").min(-500_000, "That amount is too big").max(500_000, "That amount is too big"), added: z.boolean().optional(),
   /** Marked to look at and not confirmed. Kept in a draft, refused when a letter is confirmed. */
-  open: z.boolean().optional(), columns: z.array(z.object({ name: z.string().max(60), v: z.number().min(0).max(500_000) })).max(8).optional(),
-});
+  open: z.boolean().optional(), columns: z.array(z.object({ name: z.string().max(60), v: z.number().min(-500_000).max(500_000) })).max(8).optional(),
+}).refine((l) => l.year >= 0 || ["ask", "grant", "loan", "parent", "work", ...COSTS].includes(l.kind), "Only a cost or aid can have a minus");
 const Lines = z.array(OneLine).max(80, "That is too many lines for one letter");
 const College = z.string().trim().min(1, "Type the college's name").max(100);
 export const NewOffer = z.object({ student_id: z.string(), college: College, lines: Lines, checked: z.boolean().default(false) });
@@ -81,6 +81,7 @@ function ready(lines: Line[]) {
   const look = lines.filter((l) => l.open).length;
   if (look) throw new Oops(400, `${look} marked ${look === 1 ? "line is" : "lines are"} still to be confirmed. Look at each one first.`);
   if (!lines.some((l) => l.year > 0 && l.kind !== "skip" && l.kind !== "total")) throw new Oops(400, "There is nothing to confirm yet. Add at least one line with an amount.");
+  for (const [kinds, words] of [[["grant"], "The free money"], [["loan", "parent"], "The loans"], [["work"], "The pay from a job"], [COSTS, "The costs"]] as [Kind[], string][]) if (lines.filter((l) => kinds.includes(l.kind)).reduce((s, l) => s + l.year, 0) < 0) throw new Oops(400, `${words} can't add up to less than nothing. Check the lines with a minus.`);
 }
 const stamp = (ws: Workspace, checked: boolean) => ({ checked_at: checked ? new Date().toISOString() : null, checked_by: checked ? ws.userName : null });
 export function addOffer(ws: Workspace, given: z.infer<typeof NewOffer>) {

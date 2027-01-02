@@ -1,6 +1,7 @@
-import { COSTS, costsIn, type Kind, type Loan } from "./kinds.ts";
+import { COSTS, costsIn, type Doubt, doubtOf, fullCost, type Kind, type Loan } from "./kinds.ts";
 import { RULES } from "./rules.ts";
 
+/** `year` is under 0 for a line that takes money off, such as a grant that was reduced. */
 export type Item = { name: string; kind: Kind; loan?: Loan | null; year: number;
   /** Marked to look at, and nobody has confirmed it yet. */
   open?: boolean };
@@ -9,6 +10,9 @@ export type Living = "campus" | "home";
 export type Student = { year: 1 | 2 | 3 | 4; independent: boolean };
 export type Note =
   | { is: "missing"; costs: Kind[] }
+  | { is: "unsaid"; name: string; costs: Kind[] }
+  | { is: "minus"; name: string; year: number; what: "grant" | "loan" | "work" | "cost" }
+  | { is: "doubt"; name: string; year: number; why: Exclude<Doubt, "words"> }
   | { is: "unclear"; names: string[] }
   | { is: "loose"; count: number }
   | { is: "unsure"; count: number }
@@ -26,7 +30,9 @@ export type Note =
   | { is: "other-loan"; name: string }
   | { is: "more-than-cost"; by: number };
 
-export type Price = { cost: number; costFrom: "lines" | "total" | "none"; grants: number; price: number | null; loans: number; parent: number; work: number; left: number | null; missing: Kind[]; whole: boolean; notes: Note[] };
+export type Price = { cost: number; costFrom: "lines" | "total" | "none"; grants: number; price: number | null; loans: number; parent: number; work: number; left: number | null; missing: Kind[];
+  /** The letter gives one total and doesn't say if the missing costs are in it. */
+  unsaid: boolean; whole: boolean; notes: Note[] };
 
 const add = (items: Item[], kind: Kind) => Math.round(items.filter((i) => i.kind === kind).reduce((s, i) => s + i.year, 0));
 const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(5, b * 0.002);
@@ -35,18 +41,18 @@ export const covers = (i: Item): Kind[] => [...new Set<Kind>([i.kind, ...costsIn
 
 /** The price for the year. Loans and pay from a job are never taken off it. */
 export function price(items: Item[], student: Student, living: Living = "campus", open = 0): Price {
-  const notes: Note[] = [], unclear = items.filter((i) => i.kind === "ask" && i.year > 0), costs = items.filter((i) => COSTS.includes(i.kind)), sum = Math.round(costs.reduce((s, i) => s + i.year, 0));
+  const notes: Note[] = [], unclear = items.filter((i) => i.kind === "ask" && i.year !== 0), costs = items.filter((i) => COSTS.includes(i.kind)), sum = Math.round(costs.reduce((s, i) => s + i.year, 0));
   if (unclear.length) notes.push({ is: "unclear", names: unclear.map((i) => i.name) });
   const unsure = items.filter((i) => i.open).length;
   if (unsure) notes.push({ is: "unsure", count: unsure });
   if (open) notes.push({ is: "loose", count: open });
-  const coa = Math.round(Math.max(0, ...items.filter((i) => i.kind === "coa").map((i) => i.year)));
+  const most = items.filter((i) => i.kind === "coa").sort((a, b) => b.year - a.year)[0], coa = Math.round(Math.max(0, most?.year ?? 0));
   const byTotal = coa > 0 && (sum === 0 || (coa > sum && !near(coa, sum))), cost = byTotal ? coa : sum;
   if (coa > 0 && sum > 0 && !near(coa, sum)) notes.push({ is: "sum", what: "cost", letter: coa, lines: sum });
   const has = new Set(costs.flatMap(covers)), wanted = living === "home" ? COSTS.filter((k) => k !== "housing" && k !== "food") : COSTS;
-  // A cost of attendance includes everything by law, so nothing is missing when the letter gives one.
-  const missing = byTotal || (coa > 0 && near(coa, sum)) ? [] : wanted.filter((k) => !has.has(k));
-  if (!cost) notes.push({ is: "no-cost" }); else if (missing.length) notes.push({ is: "missing", costs: missing });
+  // A cost of attendance includes everything by law, so nothing is missing when the letter gives one. A "total cost" can be only what the college bills.
+  const whole = coa > 0 && (byTotal || near(coa, sum)) && fullCost(most.name), missing = whole ? [] : wanted.filter((k) => !has.has(k) && !(byTotal && k === "tuition")), unsaid = byTotal && missing.length > 0;
+  if (!cost) notes.push({ is: "no-cost" }); else if (unsaid) notes.push({ is: "unsaid", name: most.name, costs: missing }); else if (missing.length) notes.push({ is: "missing", costs: missing });
 
   const grants = add(items, "grant"), loans = add(items, "loan"), parent = add(items, "parent"), work = add(items, "work");
   for (const t of items.filter((i) => i.kind === "total")) {
@@ -69,6 +75,10 @@ export function price(items: Item[], student: Student, living: Living = "campus"
   const pell = items.filter((i) => i.kind === "grant" && /\bpell\b/i.test(i.name)).reduce((s, i) => s + i.year, 0);
   if (pell > RULES.pell.most + 5) notes.push({ is: "pell-over", year: pell, limit: RULES.pell.most });
   for (const i of items) {
+    const what = COSTS.includes(i.kind) ? "cost" : i.kind === "parent" ? "loan" : i.kind === "grant" || i.kind === "loan" || i.kind === "work" ? i.kind : null, why = doubtOf(i.name);
+    if (i.year < 0 && what) notes.push({ is: "minus", name: i.name, year: -i.year, what });
+    // A person has counted it. The page still says what the letter's own words are.
+    else if (i.kind === "grant" && !i.open && i.year > 0 && why && why !== "words") notes.push({ is: "doubt", name: i.name, year: i.year, why });
     if (i.kind === "grant" && /\bteach\b/i.test(i.name)) notes.push({ is: "teach", year: i.year });
     if (i.kind === "grant" && /one.?time|first.?year|freshman|non.?renew|one.?year/i.test(i.name)) notes.push({ is: "once", name: i.name, year: i.year });
     if ((i.kind === "loan" || i.kind === "parent") && (!i.loan || i.loan === "other") && i.year > 0) notes.push({ is: "other-loan", name: i.name });
@@ -76,7 +86,7 @@ export function price(items: Item[], student: Student, living: Living = "campus"
   // No price while a marked line is unconfirmed, while a line may be a gift or a loan, or while an amount has no place.
   const p = cost && !open && !unsure && !unclear.length && !missing.includes("tuition") ? cost - grants : null;
   if (p !== null && p < 0 && !missing.length) notes.push({ is: "more-than-cost", by: -p });
-  return { cost, costFrom: !cost ? "none" : byTotal ? "total" : "lines", grants, price: p, loans, parent, work, left: p === null ? null : p - loans - work, missing, whole: p !== null && !missing.length, notes };
+  return { cost, costFrom: !cost ? "none" : byTotal ? "total" : "lines", grants, price: p, loans, parent, work, left: p === null ? null : p - loans - work, missing, unsaid, whole: p !== null && !missing.length, notes };
 }
 
 export type Offer = { id: string; college: string; price: Price };

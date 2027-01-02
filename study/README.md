@@ -17,6 +17,8 @@ The reader changed after the second score, and those changes have not been score
 
 Later the reviewer uploaded six made-up letters of their own through the app. This is a look, not a third score. Of 52 lines shown, 51 were right or marked, and 1 was wrong and marked as sure: a "Tuition Payment Plan" under "Financial Assistance" was counted as tuition. That was fixed afterwards. The letter is `look/payment-plan.pdf`, and it is a test now.
 
+On January 2, 2027 a second look with four made-up letters found three more kinds of fault: declined grants counted as free, a reduction added, and a total of billed costs taken for the whole cost. They are fixed, and `tests/unit/certain.test.ts` holds them. The amounts read from all letters in this folder stayed the same. More lines are now marked for a person. There is no new score.
+
 ```sh
 node study/run.ts study/test2 out.json           # reads the letters in study/test2
 node study/run.ts study/practice out.json && node study/score.ts out.json

@@ -13,7 +13,7 @@ const names = { en: { free: "Free money", repay: "Loans to pay back", job: "Pay 
 /** One year's cost as a bar, to the same scale as the bars beside it. */
 export function Bar({ price: p, most, lang = "en" }: { price: Price; most: number; lang?: Lang }) {
   const w = names[lang], loans = p.loans + p.parent, left = p.cost - p.grants - loans - p.work;
-  const parts = ([["free", w.free, p.grants], ["repay", w.repay, loans], ["job", w.job, p.work], ["left", p.missing.length ? w.part : w.left, left]] as const).filter(([, , n]) => n > 0);
+  const parts = ([["free", w.free, p.grants], ["repay", w.repay, loans], ["job", w.job, p.work], ["left", p.missing.length && !p.unsaid ? w.part : w.left, left]] as const).filter(([, , n]) => n > 0);
   return (
     <div className="bar">
       <div className="bar-in" aria-hidden="true">{parts.map(([k, , n]) => <i key={k} className={`pen ${k}`} style={{ width: `${(100 * n) / Math.max(most, 1)}%` }} />)}</div>

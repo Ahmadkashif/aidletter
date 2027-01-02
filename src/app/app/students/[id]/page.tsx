@@ -27,7 +27,7 @@ export default async function Page({ params }: PageProps<"/app/students/[id]">) 
           const years = fourYears(p, who), asks = p.notes.map(ask).filter(Boolean) as string[];
           return (
             <li key={oid} data-chosen={s.chosen_id === oid || undefined}>
-              <div className="offer-head"><h3>{college}</h3>{p.price !== null ? <p className="price"><b>{usd(p.price)}</b> {p.whole ? "to pay or borrow for the year" : `for the year, without ${costWords(p.missing, "en")}`}</p> : <p className="price"><b>No price</b></p>}</div>
+              <div className="offer-head"><h3>{college}</h3>{p.price !== null ? <p className="price"><b>{usd(p.price)}</b> {p.whole ? "to pay or borrow for the year" : `for the year, ${p.unsaid ? "if that includes" : "without"} ${costWords(p.missing, "en")}`}</p> : <p className="price"><b>No price</b></p>}</div>
               <Bar price={p} most={most} />
               {p.notes.length > 0 && <ul className="notes">{p.notes.map((n) => <li key={JSON.stringify(n)}>{say(n)}</li>)}</ul>}
               {p.loans > 0 && years.years > 1 && <p className="quiet">If every year were like this one, {s.name} would owe about {usd(years.owed)} after {years.years} years, before interest.</p>}

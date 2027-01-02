@@ -28,7 +28,7 @@ For production: copy `.env.example` to `.env`, fill in what you need, then run `
 Nowhere. PDFs and photos are read in the browser with pdf.js and Tesseract, served from the app's own address. Only a first name, the college and the lines are saved. A browser test watches every request.
 
 ## How often is it right?
-In the second test, one of the three prices it gave was wrong: $34,600 where the answer was $27,500. Since then no price appears until a person has confirmed every line the reader marked. Later the reviewer uploaded six more made-up letters, 52 lines. One line was wrong and marked as sure, a payment plan counted as tuition, and it was fixed afterwards. **10 of 10 letters should still be checked by a person.**
+In the second test, one of the three prices it gave was wrong: $34,600 where the answer was $27,500. Since then no price appears until a person has confirmed every line the reader marked. Later the reviewer uploaded six more made-up letters, 52 lines. One line was wrong and marked as sure, a payment plan counted as tuition, and it was fixed afterwards. On January 2, 2027 four more letters showed that declined grants were counted as free, a reduction was added, and a total of billed costs passed for the whole cost. That is fixed too. **10 of 10 letters should still be checked by a person.**
 
 | | First ten letters | Second ten letters |
 |---|---|---|
